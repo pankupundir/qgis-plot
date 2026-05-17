@@ -1,0 +1,182 @@
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+}
+
+/* ── App shell: top bar + map below ── */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* ── Top search bar ── */
+.search-panel {
+  width: 100%;
+  flex-shrink: 0;
+  background: #16213e;
+  border-bottom: 2px solid #0f3460;
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: nowrap;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.search-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.search-title span {
+  font-size: 15px;
+  font-weight: 700;
+  color: #00e5ff;
+}
+
+.search-title small {
+  font-size: 11px;
+  color: #556;
+}
+
+.search-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.search-row input {
+  width: 210px;
+  padding: 8px 34px 8px 12px;
+  border-radius: 7px;
+  border: 1.5px solid #0f3460;
+  background: #0d1b2a;
+  color: #eee;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s;
+  -moz-appearance: textfield;
+}
+
+.search-row input::-webkit-outer-spin-button,
+.search-row input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.search-row input:focus {
+  border-color: #00e5ff;
+}
+
+.search-row input::placeholder { color: #334; }
+
+.clear-btn {
+  position: absolute;
+  right: 9px;
+  background: none;
+  border: none;
+  color: #557;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px 4px;
+  line-height: 1;
+}
+
+.clear-btn:hover { color: #fff; }
+
+.not-found {
+  font-size: 13px;
+  color: #f66;
+  white-space: nowrap;
+}
+
+.result-card {
+  background: #0f2a45;
+  border: 1.5px solid #00e5ff44;
+  border-radius: 7px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.result-no {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ff6b35;
+}
+
+.result-owner {
+  font-size: 13px;
+  color: #aaa;
+  text-transform: capitalize;
+}
+
+/* ── Map fills remaining height ── */
+.map-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.map-wrap .leaflet-container {
+  height: 100%;
+  width: 100%;
+}
+
+/* ── Plot number label ── */
+.plot-label {
+  background: rgba(0, 0, 0, 0.7) !important;
+  border: 1px solid #00e5ffaa !important;
+  border-radius: 4px !important;
+  color: #00e5ff !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 1px 5px !important;
+  box-shadow: none !important;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.plot-label::before { display: none !important; }
+
+/* ── Popup ── */
+.leaflet-popup-content-wrapper {
+  background: #16213e !important;
+  color: #eee !important;
+  border: 1px solid #00e5ff44 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,.6) !important;
+}
+
+.leaflet-popup-tip { background: #16213e !important; }
+
+.popup-inner { min-width: 130px; }
+
+.popup-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #00e5ff;
+  margin-bottom: 4px;
+}
+
+.popup-owner {
+  font-size: 13px;
+  color: #aaa;
+  text-transform: capitalize;
+}
